@@ -32,7 +32,8 @@ const relatedVideos: { title: Pair; note: Pair; url: string }[] = [
 ]
 
 const subtitle = ['集合的予測符号化と記号創発システム', 'Conference on Collective Predictive Coding and Symbol Emergence Systems'] as const
-const venue = ['京都大学 吉田キャンパス 総合研究8号館 3階 NSホール', 'NS Hall, Kyoto University, Japan'] as const
+const venue = ['京都大学 吉田キャンパス 総合研究8号館 3階 NSホール', 'NS Hall, 3rd Floor, Research Building No. 8, Kyoto University, Kyoto, Japan'] as const
+const venueShort = ['京都大学 NSホール', 'NS Hall, Kyoto University, Japan'] as const
 const initialLang = (): Language => {
   const value = new URLSearchParams(location.search).get('lang')
   return value === 'ja' || value === 'en' ? value : location.pathname.endsWith('/en.html') ? 'en' : 'ja'
@@ -215,7 +216,7 @@ function App() {
           <p lang={lang === 'ja' ? 'en' : 'ja'} className="mt-1.5 max-w-[31em] text-[clamp(.875rem,1.17vw,1.125rem)] leading-snug text-balance text-muted">{subtitle[1-index]}</p>
           <div className="mt-8 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[clamp(.95rem,1.27vw,1.25rem)]">
             <p className="font-semibold">{date}</p>
-            <p className="font-medium">{tr('京都大学 NSホール',venue[1])}</p>
+            <p className="font-medium">{pick(venueShort)}</p>
           </div>
           <p className="mt-2 text-sm text-muted">{tr('対面開催・参加無料・要登録', 'In person · Free admission · Registration required')}</p>
           </div>
@@ -246,7 +247,7 @@ function App() {
           <dl className="facts">
             <div><dt>{tr('2026年12月下旬', 'Late December 2026')}</dt><dd>{tr('参加登録・発表募集の開始', 'Registration and call for presentations open')}</dd></div>
             <div><dt>{tr('2027年2月14日', 'February 14, 2027')}</dt><dd>{tr('発表の投稿締切', 'Submission deadline')}</dd></div>
-            <div><dt>{tr('3月1日まで', 'By March 1')}</dt><dd>{tr('採択通知（口頭発表／ポスター発表）', 'Notification of acceptance (oral or poster)')}</dd></div>
+            <div><dt>{tr('3月1日（予定）', 'March 1 (estimated)')}</dt><dd>{tr('採択通知（口頭発表／ポスター発表）', 'Notification of acceptance (oral or poster)')}</dd></div>
             <div><dt>{tr('3月19日', 'March 19')}</dt><dd>{tr('参加登録締切（定員あり）', 'Registration deadline (limited capacity)')}</dd></div>
             <div><dt>{tr('3月26日・27日', 'March 26–27')}</dt><dd>{tr('開催', 'Conference')}</dd></div>
           </dl>
@@ -297,19 +298,19 @@ function App() {
           </ul>
           <h3 className="text-lg font-bold">{tr("応募方法", "How to Submit")}</h3>
           <p>{tr("2027年2月14日 23:59（日本時間）までに、応募フォームからご提出ください。", "Submit your proposal via the submission form by February 14, 2027, 23:59 JST.")}</p>
-          <p><span aria-disabled="true" className="inline-flex min-h-11 items-center rounded-sm bg-[#dfe3e6] px-4 font-semibold text-muted">{tr("応募フォーム（準備中）", "Submission form (coming soon)")}</span></p>
+          <p><a href="https://forms.gle/w11qMvmDFAxDxA5T9" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-ink px-4 font-semibold text-white hover:underline">{tr("応募フォーム", "Submission form")} <span aria-hidden="true">↗</span></a></p>
           <p>{tr("著者の氏名と所属、英語のタイトル、約250語の英語の要旨を記入してください。要旨では、研究が本会議のテーマとどう関係するかを簡潔に説明してください。", "Please include the authors’ names and affiliations, a title in English, and an English abstract of approximately 250 words. In your abstract, briefly explain how your work relates to the conference themes.")}</p>
           <p>{tr("プレプリントや拡張要旨へのリンク（arXiv、Googleドキュメントなど）を任意で添えることができます。プログラム委員と参加者がアクセス申請なしで閲覧できる状態にしてください。", "You may also provide a link to a preprint or extended abstract (e.g., on arXiv or in Google Docs). Please ensure the Program Committee and attendees can view it without requesting access.")}</p>
           <p className="text-sm text-muted">{tr("注：CPC Conf 2027での要旨や発表は既発表とはみなしません。各投稿先の規定の範囲で、他の会議・論文誌への同時投稿も可能です。", "Note: We do not regard abstracts or presentations at CPC Conf 2027 as prior publication, and we allow simultaneous submission to other venues subject to their policies.")}</p>
           <h3 id="copyright" className="text-lg font-bold">{tr("著作権", "Copyright")}</h3>
           <p>{tr("投稿された要旨および発表資料の著作権は、著者に帰属します。著者は投稿により、採択された発表の題目、著者名、所属、要旨および任意で提供されたリンクを、CPC Conf 2027の主催者がウェブサイトとプログラムに掲載することを、無償かつ非独占的に許諾するものとします。不採択の投稿は公開しません。投稿に第三者の著作物が含まれる場合は、著者が必要な許諾を得てください。", "Authors retain copyright in their abstracts and presentation materials. By submitting, authors grant the organizers of CPC Conf 2027 a non-exclusive, royalty-free license to publish the title, author names, affiliations, abstract, and any link provided for accepted contributions on the conference website and in the program. Submissions that are not accepted will not be published. Authors are responsible for obtaining permission for any third-party material.")}</p>
           <h3 className="text-lg font-bold">{tr("発表と参加", "Presentations and Participation")}</h3>
-          <p>{tr("本会議はどなたでも参加でき、対面で開催します。プログラムには招待講演が含まれます。", "The conference is open to all and will take place in person. The program will include invited talks.")}</p>
-          <p>{tr("公募発表はポスター発表を基本とします。プログラム委員が一部の投稿を、質疑を含む15分の口頭発表に選出することがあります。", "Posters are the standard format for contributed presentations. The Program Committee may select some submissions for 15-minute talks including Q&A.")}</p>
+          <p>{tr("本会議はどなたでも参加でき、対面で開催します。プログラムには招待講演とパネルディスカッションが含まれます。", "The conference is open to all and will take place in person. The program will include invited talks and panel discussions.")}</p>
+          <p>{tr("公募発表はポスター発表を基本とします。プログラム委員が一部の投稿を、口頭発表（質疑を含む）に選出することがあります。", "Posters are the standard format for contributed presentations. The Program Committee may select some submissions for talks including Q&A.")}</p>
           <p>{tr("口頭発表は英語（推奨）または日本語で行えます。スライドは英語でお願いします。ポスター（A0縦）は原則英語でお願いします。", "Talks may be in English (preferred) or Japanese, with slides in English. Posters (A0, portrait) should generally be in English.")}</p>
           <p className="text-sm text-muted">{tr("注：謝金、旅費・宿泊費の支給はありません。", "Note: The conference provides no honoraria or funding for travel or accommodation.")}</p>
           <dl className="facts">
-            <div><dt>{tr("採択通知", "Notification of acceptance")}</dt><dd>{tr("2027年3月1日まで", "By March 1, 2027")}</dd></div>
+            <div><dt>{tr("採択通知", "Notification of acceptance")}</dt><dd>{tr("2027年3月1日（予定）", "March 1, 2027 (estimated)")}</dd></div>
             <div><dt>{tr("問い合わせ", "Contact")}</dt><dd>{tr("堀井隆斗、鈴木大地（プログラム委員）", "Takato Horii, Daichi Suzuki (Program Committee)")}</dd></div>
           </dl>
         </div>
@@ -404,7 +405,7 @@ function App() {
           <a href="#top" className="inline-flex" aria-label={tr('CPC Conf 2027 トップへ', 'CPC Conf 2027, home')}><img src={logo} alt="CPC Conf 2027" width="704" height="240" className="w-44" /></a>
           <p className="mt-4 max-w-[22rem] text-sm leading-relaxed">{pick(subtitle)}</p>
           <p className="mt-4 text-sm font-semibold">{date}</p>
-          <p className="text-sm text-muted">{tr('京都大学 NSホール', venue[1])}</p>
+          <p className="text-sm text-muted">{pick(venueShort)}</p>
         </div>
         <nav aria-label={tr('フッターナビゲーション', 'Footer navigation')}>
           <p className="mb-3 text-xs font-semibold tracking-wider text-muted">{tr('サイト内', 'On this page')}</p>
