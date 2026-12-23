@@ -5,8 +5,8 @@ import logo from './assets/logo.png'
 import './index.css'
 
 const invitedSpeakers: { name: Pair; photo?: string; affiliation?: Pair; title?: Pair; position?: string }[] = [
-  { name: ['谷口忠大', 'Tadahiro Taniguchi'], affiliation: ['京都大学 大学院情報学研究科', 'Graduate School of Informatics, Kyoto University'], photo: 'https://upload.wikimedia.org/wikipedia/commons/4/4b/%E8%B0%B7%E5%8F%A3%E5%BF%A0%E5%A4%A7_Taniguchi_Tadahiro.jpg' },
-  { name: ['鈴木大地', 'Daichi G. Suzuki'], affiliation: ['筑波大学 生命環境系', 'Faculty of Life and Environmental Sciences, University of Tsukuba'], photo: 'https://s3-ap-northeast-1.amazonaws.com/pigeon-web/labby/froala/Y2xpZW50-218-6603d5d60d4f7.jpg', position: 'center 20%' },
+  { name: ['谷口忠大', 'Tadahiro Taniguchi'], affiliation: ['京都大学 大学院情報学研究科', 'Graduate School of Informatics, Kyoto University'], photo: '/speakers/taniguchi.jpg', position: 'center 20%' },
+  { name: ['鈴木大地', 'Daichi G. Suzuki'], affiliation: ['筑波大学 生命環境系', 'Faculty of Life and Environmental Sciences, University of Tsukuba'], photo: '/speakers/suzuki.jpg', position: 'center 30%' },
   { name: ['堀井隆斗', 'Takato Horii'], affiliation: ['大阪大学 大学院基礎工学研究科', 'Graduate School of Engineering Science, The University of Osaka'], photo: 'https://www.takatohorii.jp/media/authors/me_hu_f31ad100b82dd6a8.jpg' },
   { name: ['橋本幸士', 'Koji Hashimoto'], affiliation: ['京都大学 大学院理学研究科', 'Graduate School of Science, Kyoto University'] },
   { name: ['林祐輔', 'Yusuke Hayashi'], affiliation: ['AIアライメントネットワーク', 'AI Alignment Network'] },
@@ -30,6 +30,10 @@ const relatedVideos: { title: Pair; note: Pair; url: string }[] = [
   { title: ['#4-1 時間と記憶の哲学とAI～生成する学際対話【前編】', '#4-1 Philosophy of time and memory, and AI (part 1)'], note: ['記号創発クロストーク · ゲスト：平井靖史', 'Symbol Emergence Crosstalk · guest: Yasushi Hirai · in Japanese'], url: 'https://www.youtube.com/watch?v=GbYTeWmf5xo' },
   { title: ['#1 なぜAIに感情が必要なのか', '#1 Why does AI need emotions?'], note: ['記号創発クロストーク · ゲスト：堀井隆斗', 'Symbol Emergence Crosstalk · guest: Takato Horii · in Japanese'], url: 'https://www.youtube.com/watch?v=tA4zZP2fA-o' },
 ]
+
+// The contact address is decoded only when a visitor asks for it, so it never appears as plain text in the source.
+const contactCodes = [116, 118, 106, 53, 115, 112, 104, 116, 110, 71, 111, 106, 104, 108, 121, 123, 124, 118, 53, 110, 121, 108, 116, 108, 53, 115, 118, 105, 116, 128, 122]
+const contactAddress = () => String.fromCharCode(...contactCodes.map((c) => c - 7).reverse())
 
 const subtitle = ['集合的予測符号化と記号創発システム', 'Conference on Collective Predictive Coding and Symbol Emergence Systems'] as const
 const venue = ['京都大学 吉田キャンパス 総合研究8号館 3階 NSホール', 'NS Hall, 3rd Floor, Research Building No. 8, Kyoto University, Kyoto, Japan'] as const
@@ -102,6 +106,7 @@ function App() {
   const [lang, setLang] = useState(initialLang)
   const [target, setTarget] = useState(location.hash.slice(1))
   const [mobile, setMobile] = useState(false)
+  const [contact, setContact] = useState('')
   const [current, setCurrent] = useState('')
   const header = useRef<HTMLElement>(null)
   const scrollAnchor = useRef<{ element: HTMLElement; top: number } | null>(null)
@@ -327,7 +332,7 @@ function App() {
         <div className="prose">
           <dl className="facts">
             <div><dt>{tr("採択通知", "Notification of acceptance")}</dt><dd>{tr("2027年3月1日（予定）", "March 1, 2027 (estimated)")}</dd></div>
-            <div><dt>{tr("問い合わせ", "Contact")}</dt><dd>{tr("鈴木大地、堀井隆斗（プログラム委員）", "Daichi Suzuki, Takato Horii (Program Committee)")}</dd></div>
+            <div><dt>{tr("問い合わせ", "Contact")}</dt><dd>{tr("鈴木大地、堀井隆斗（プログラム委員）", "Daichi Suzuki, Takato Horii (Program Committee)")}<span className="ms-2 text-sm font-normal text-muted">{tr("連絡は", "Contact via ")}<a href="#contact" className="underline decoration-line underline-offset-4 hover:decoration-current">{tr("お問い合わせ欄", "the Contact section")}</a>{tr("から", "")}</span></dd></div>
           </dl>
         </div>
       </Band>
@@ -402,13 +407,21 @@ function App() {
             <Disclosure id="privacy" title={tr('プライバシーポリシー', 'Privacy Policy')}>
               <div className="prose space-y-3 text-[15px]">
                 <p>{tr("CPC Conf 2027 実行委員会（以下「主催者」）は、発表応募と参加登録で提供いただいた個人情報を、次のとおり取り扱います。", "The CPC Conf 2027 Organizing Committee handles personal information provided through the submission and registration forms as follows.")}</p>
-                <p><strong>{tr("1. 取得する情報：", "1. Information we collect:")}</strong> {tr("氏名、所属、メールアドレス、発表の題目・要旨、その他フォームに入力された情報、当日撮影する場合がある写真・映像", "name, affiliation, email address, presentation title and abstract, any other information entered in the forms, and photographs and video that may be taken at the event.")}</p>
-                <p><strong>{tr("2. 利用目的：", "2. Purposes:")}</strong> {tr("発表の審査と結果の通知、プログラムの作成と公開、参加の受付と当日の運営、会議に関する連絡、会議の記録と広報、個人を特定しない形での参加者数等の集計", "reviewing submissions and notifying authors; preparing and publishing the program; managing registration and running the event; contacting you about the conference; recording and publicizing the conference; and compiling statistics that do not identify individuals.")}</p>
+                <p><strong>{tr("1. 取得する情報：", "1. Information we collect:")}</strong> {tr("氏名、所属、メールアドレス、発表の題目・要旨、その他フォームに入力された情報、当日撮影する場合がある写真・映像、お問い合わせのメールに記載された情報", "name, affiliation, email address, presentation title and abstract, any other information entered in the forms, photographs and video that may be taken at the event, and information included in inquiries sent to us by email.")}</p>
+                <p><strong>{tr("2. 利用目的：", "2. Purposes:")}</strong> {tr("発表の審査と結果の通知、プログラムの作成と公開、参加の受付と当日の運営、会議に関する連絡、お問い合わせへの回答、会議の記録と広報、個人を特定しない形での参加者数等の集計", "reviewing submissions and notifying authors; preparing and publishing the program; managing registration and running the event; contacting you about the conference; responding to inquiries; recording and publicizing the conference; and compiling statistics that do not identify individuals.")}</p>
                 <p><strong>{tr("3. 公開する情報：", "3. Information we publish:")}</strong> {tr("採択された発表の題目、著者名、所属、要旨および任意で提供されたリンクは、ウェブサイトとプログラムに掲載します。メールアドレスは公開しません。", "for accepted contributions, the title, author names, affiliations, abstract, and any link provided will appear on the website and in the program. Email addresses will not be published.")}</p>
                 <p><strong>{tr("4. 共有と提供：", "4. Sharing:")}</strong> {tr("取得した情報は、運営に必要な範囲で、実行委員とプログラム委員（主催者以外の機関に所属する者を含む）が共有します。法令に基づく場合を除き、本人の同意なくそれ以外の第三者に提供しません。", "information is shared, as needed to run the conference, among the organizing and program committee members, including members at other institutions. We will not provide it to other third parties without your consent, except as required by law.")}</p>
-                <p><strong>{tr("5. 外部サービス：", "5. External services:")}</strong> {tr("受付にはGoogle LLC（米国）のGoogleフォームを利用します。データは日本国外のサーバに保存されることがあります。", "we use Google Forms, provided by Google LLC (USA). Data may be stored on servers outside Japan.")}</p>
+                <p><strong>{tr("5. 外部サービス：", "5. External services:")}</strong> {tr("受付にはGoogle LLC（米国）のGoogleフォームとGmailを利用します。データは日本国外のサーバに保存されることがあります。", "we use Google Forms and Gmail, provided by Google LLC (USA). Data may be stored on servers outside Japan.")}</p>
                 <p><strong>{tr("6. 管理：", "6. Management:")}</strong> {tr("閲覧できる者を運営担当者に限定し、利用目的に必要な期間を過ぎた情報は削除します。3で公開した情報は、記録として掲載を続けることがあります。", "access is limited to those running the conference, and information is deleted once it is no longer needed for the purposes above. Information published under item 3 may remain online as a record.")}</p>
-                <p><strong>{tr("7. 開示・訂正・削除とお問い合わせ：", "7. Requests and contact:")}</strong> {tr("ご自身の情報の開示、訂正、削除等のご希望は、お問い合わせ先（準備中）までご連絡ください。", "to request access to, correction of, or deletion of your information, please use the contact address (coming soon).")}</p>
+                <p><strong>{tr("7. 開示・訂正・削除とお問い合わせ：", "7. Requests and contact:")}</strong> {tr("ご自身の情報の開示、訂正、削除等のご希望は、", "to request access to, correction of, or deletion of your information, please ")}<a href="#contact" className="underline decoration-line underline-offset-4 hover:decoration-current">{tr("お問い合わせ先", "contact us")}</a>{tr("までご連絡ください。", ".")}</p>
+              </div>
+            </Disclosure>
+            <Disclosure id="contact" title={tr('お問い合わせ', 'Contact')}>
+              <div className="prose text-[15px]">
+                <p>{tr('CPC Conf 2027へのお問い合わせは、メールでお願いします。', 'Please send inquiries about CPC Conf 2027 by email.')}</p>
+                {contact
+                  ? <p><a className="font-semibold underline decoration-line underline-offset-4 hover:decoration-current" href={`mailto:${contact}`}>{contact}</a></p>
+                  : <p><button type="button" className="inline-flex min-h-11 items-center rounded-sm border border-line bg-white px-4 font-semibold hover:border-ink" onClick={() => setContact(contactAddress())}>{tr('メールアドレスを表示', 'Show email address')}</button></p>}
               </div>
             </Disclosure>
           </div>
@@ -426,7 +439,7 @@ function App() {
         </div>
         <nav aria-label={tr('フッターナビゲーション', 'Footer navigation')}>
           <p className="mb-3 text-xs font-semibold tracking-wider text-muted">{tr('サイト内', 'On this page')}</p>
-          <ul className="grid gap-1 text-sm">{groups.map(([ja, en, ids]) => <li key={en}><a className="inline-flex min-h-8 items-center hover:text-rust" href={`#${ids[0]}`}>{tr(ja, en)}</a></li>)}<li><a className="inline-flex min-h-8 items-center hover:text-rust" href="#about">{tr('CPCとは', 'About CPC')}</a></li><li><a className="inline-flex min-h-8 items-center hover:text-rust" href="#privacy">{tr('プライバシーポリシー', 'Privacy Policy')}</a></li><li><a className="inline-flex min-h-8 items-center hover:text-rust" href="#copyright">{tr('著作権', 'Copyright')}</a></li></ul>
+          <ul className="grid gap-1 text-sm">{groups.map(([ja, en, ids]) => <li key={en}><a className="inline-flex min-h-8 items-center hover:text-rust" href={`#${ids[0]}`}>{tr(ja, en)}</a></li>)}<li><a className="inline-flex min-h-8 items-center hover:text-rust" href="#about">{tr('CPCとは', 'About CPC')}</a></li><li><a className="inline-flex min-h-8 items-center hover:text-rust" href="#privacy">{tr('プライバシーポリシー', 'Privacy Policy')}</a></li><li><a className="inline-flex min-h-8 items-center hover:text-rust" href="#copyright">{tr('著作権', 'Copyright')}</a></li><li><a className="inline-flex min-h-8 items-center hover:text-rust" href="#contact">{tr('お問い合わせ', 'Contact')}</a></li></ul>
         </nav>
         <div>
           <p className="mb-3 text-xs font-semibold tracking-wider text-muted">{tr('最新情報', 'Updates')}</p>
