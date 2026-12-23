@@ -5,14 +5,14 @@ import logo from './assets/logo.png'
 import './index.css'
 
 const invitedSpeakers: { name: Pair; photo?: string; affiliation?: Pair; title?: Pair; position?: string }[] = [
-  { name: ['谷口忠大', 'Tadahiro Taniguchi'], affiliation: ['京都大学 大学院情報学研究科', 'Graduate School of Informatics, Kyoto University'], photo: '/speakers/taniguchi.jpg', position: 'center 20%' },
+  { name: ['谷口忠大', 'Tadahiro Taniguchi'], affiliation: ['京都大学 大学院情報学研究科', 'Graduate School of Informatics, Kyoto University'], photo: '/speakers/taniguchi.jpg', position: 'center top' },
   { name: ['鈴木大地', 'Daichi G. Suzuki'], affiliation: ['筑波大学 生命環境系', 'Faculty of Life and Environmental Sciences, University of Tsukuba'], photo: '/speakers/suzuki.jpg', position: 'center 30%' },
   { name: ['堀井隆斗', 'Takato Horii'], affiliation: ['大阪大学 大学院基礎工学研究科', 'Graduate School of Engineering Science, The University of Osaka'], photo: 'https://www.takatohorii.jp/media/authors/me_hu_f31ad100b82dd6a8.jpg' },
   { name: ['橋本幸士', 'Koji Hashimoto'], affiliation: ['京都大学 大学院理学研究科', 'Graduate School of Science, Kyoto University'] },
   { name: ['林祐輔', 'Yusuke Hayashi'], affiliation: ['AIアライメントネットワーク', 'AI Alignment Network'] },
   { name: ['島﨑秀昭', 'Hideaki Shimazaki'], affiliation: ['京都大学 大学院情報学研究科', 'Graduate School of Informatics, Kyoto University'] },
   { name: ['山中司', 'Tsukasa Yamanaka'], affiliation: ['立命館大学 生命科学部', 'College of Life Sciences, Ritsumeikan University'] },
-  { name: ['谷島貫太', 'Kanta Tanishima'], affiliation: ['二松学舎大学 文学部', 'Faculty of Literature, Nishogakusha University'] },
+  { name: ['谷島貫太', 'Kanta Tanishima'], affiliation: ['二松学舎大学 文学部', 'Faculty of Literature, Nishogakusha University'], photo: '/speakers/tanishima.jpg' },
   { name: ['平井靖史', 'Yasushi Hirai'], affiliation: ['慶應義塾大学 文学部', 'Faculty of Letters, Keio University'] },
   { name: ['土畑重人', 'Shigeto Dobata'], affiliation: ['東京大学 大学院総合文化研究科', 'Graduate School of Arts and Sciences, The University of Tokyo'] },
   { name: ['金孝竜', 'Koryu Kin'], affiliation: ['順天堂大学 医学部', 'Faculty of Medicine, Juntendo University'] },
