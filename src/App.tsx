@@ -8,7 +8,7 @@ const invitedSpeakers: { name: Pair; photo?: string; affiliation?: Pair; title?:
   { name: ['谷口忠大', 'Tadahiro Taniguchi'], affiliation: ['京都大学 大学院情報学研究科', 'Graduate School of Informatics, Kyoto University'], photo: 'https://upload.wikimedia.org/wikipedia/commons/4/4b/%E8%B0%B7%E5%8F%A3%E5%BF%A0%E5%A4%A7_Taniguchi_Tadahiro.jpg' },
   { name: ['鈴木大地', 'Daichi G. Suzuki'], affiliation: ['筑波大学 生命環境系', 'Faculty of Life and Environmental Sciences, University of Tsukuba'], photo: 'https://s3-ap-northeast-1.amazonaws.com/pigeon-web/labby/froala/Y2xpZW50-218-6603d5d60d4f7.jpg', position: 'center 20%' },
   { name: ['堀井隆斗', 'Takato Horii'], affiliation: ['大阪大学 大学院基礎工学研究科', 'Graduate School of Engineering Science, The University of Osaka'], photo: 'https://www.takatohorii.jp/media/authors/me_hu_f31ad100b82dd6a8.jpg' },
-  { name: ['橋本幸士', 'Koji Hashimoto'], affiliation: ['京都大学 大学院理学研究科', 'Graduate School of Science, Kyoto University'], title: ['Atoms as Agents', 'Atoms as Agents'] },
+  { name: ['橋本幸士', 'Koji Hashimoto'], affiliation: ['京都大学 大学院理学研究科', 'Graduate School of Science, Kyoto University'] },
   { name: ['林祐輔', 'Yusuke Hayashi'], affiliation: ['AIアライメントネットワーク', 'AI Alignment Network'] },
   { name: ['島﨑秀昭', 'Hideaki Shimazaki'], affiliation: ['京都大学 大学院情報学研究科', 'Graduate School of Informatics, Kyoto University'] },
   { name: ['山中司', 'Tsukasa Yamanaka'], affiliation: ['立命館大学 生命科学部', 'College of Life Sciences, Ritsumeikan University'] },
@@ -286,29 +286,45 @@ function App() {
       <Band id="call" title={tr('発表募集', 'Call for contributions')}>
         <div className="prose mb-6 space-y-4">
           <p>{tr("CPCを発展させる、検証する、あるいは批判的に問い直す、実証的・理論的・計算論的・哲学的な研究を募集します。これらの問いに別の観点から取り組む研究も歓迎します。", "We invite empirical, theoretical, computational, and philosophical contributions that develop, test, or challenge CPC. We also welcome work on these questions from other perspectives.")}</p>
-          <h3 className="text-lg font-bold">{tr("募集するテーマ", "Topics of Interest")}</h3>
-          <ul className="list-disc ps-5">
-            <li>{tr("記号創発、言語進化、意味の社会的起源", "Symbol emergence, language evolution, and the social origins of meaning")}</li>
-            <li>{tr("ロボティクスとマルチエージェントシステムにおける創発コミュニケーション", "Emergent communication in robotics and multi-agent systems")}</li>
-            <li>{tr("大規模言語モデルと集合的世界モデル", "Large language models and collective world models")}</li>
-            <li>{tr("社会的学習、集団意思決定、共有された感情のダイナミクス", "Social learning, collective decision-making, and the dynamics of shared emotions")}</li>
-            <li>{tr("社会的相互作用における予測符号化、能動的推論、自由エネルギー原理", "Predictive coding, active inference, and the free energy principle in social interaction")}</li>
-            <li>{tr("生物システムにおける集合的予測計算（Bio-CPC）", "Collective predictive computation in biological systems (Bio-CPC)")}</li>
-            <li>{tr("集合的エージェンシーと表象に関する哲学的・記号論的観点", "Philosophical and semiotic perspectives on collective agency and representation")}</li>
-          </ul>
-          <h3 className="text-lg font-bold">{tr("応募方法", "How to Submit")}</h3>
           <p>{tr("2027年2月14日 23:59（日本時間）までに、応募フォームからご提出ください。", "Submit your proposal via the submission form by February 14, 2027, 23:59 JST.")}</p>
           <p><a href="https://forms.gle/w11qMvmDFAxDxA5T9" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-ink px-4 font-semibold text-white hover:underline">{tr("応募フォーム", "Submission form")} <span aria-hidden="true">↗</span></a></p>
-          <p>{tr("著者の氏名と所属、英語のタイトル、約250語の英語の要旨を記入してください。要旨では、研究が本会議のテーマとどう関係するかを簡潔に説明してください。", "Please include the authors’ names and affiliations, a title in English, and an English abstract of approximately 250 words. In your abstract, briefly explain how your work relates to the conference themes.")}</p>
-          <p>{tr("プレプリントや拡張要旨へのリンク（arXiv、Googleドキュメントなど）を任意で添えることができます。プログラム委員と参加者がアクセス申請なしで閲覧できる状態にしてください。", "You may also provide a link to a preprint or extended abstract (e.g., on arXiv or in Google Docs). Please ensure the Program Committee and attendees can view it without requesting access.")}</p>
-          <p className="text-sm text-muted">{tr("注：CPC Conf 2027での要旨や発表は既発表とはみなしません。各投稿先の規定の範囲で、他の会議・論文誌への同時投稿も可能です。", "Note: We do not regard abstracts or presentations at CPC Conf 2027 as prior publication, and we allow simultaneous submission to other venues subject to their policies.")}</p>
-          <h3 id="copyright" className="text-lg font-bold">{tr("著作権", "Copyright")}</h3>
-          <p>{tr("投稿された要旨および発表資料の著作権は、著者に帰属します。著者は投稿により、採択された発表の題目、著者名、所属、要旨および任意で提供されたリンクを、CPC Conf 2027の主催者がウェブサイトとプログラムに掲載することを、無償かつ非独占的に許諾するものとします。不採択の投稿は公開しません。投稿に第三者の著作物が含まれる場合は、著者が必要な許諾を得てください。", "Authors retain copyright in their abstracts and presentation materials. By submitting, authors grant the organizers of CPC Conf 2027 a non-exclusive, royalty-free license to publish the title, author names, affiliations, abstract, and any link provided for accepted contributions on the conference website and in the program. Submissions that are not accepted will not be published. Authors are responsible for obtaining permission for any third-party material.")}</p>
-          <h3 className="text-lg font-bold">{tr("発表と参加", "Presentations and Participation")}</h3>
-          <p>{tr("本会議はどなたでも参加でき、対面で開催します。プログラムには招待講演とパネルディスカッションが含まれます。", "The conference is open to all and will take place in person. The program will include invited talks and panel discussions.")}</p>
-          <p>{tr("公募発表はポスター発表を基本とします。プログラム委員が一部の投稿を、口頭発表（質疑を含む）に選出することがあります。", "Posters are the standard format for contributed presentations. The Program Committee may select some submissions for talks including Q&A.")}</p>
-          <p>{tr("口頭発表は英語（推奨）または日本語で行えます。スライドは英語でお願いします。ポスター（A0縦）は原則英語でお願いします。", "Talks may be in English (preferred) or Japanese, with slides in English. Posters (A0, portrait) should generally be in English.")}</p>
-          <p className="text-sm text-muted">{tr("注：謝金、旅費・宿泊費の支給はありません。", "Note: The conference provides no honoraria or funding for travel or accommodation.")}</p>
+        </div>
+        <div className="mb-6">
+          <Disclosure id="call-topics" title={tr('募集するテーマ', 'Topics of interest')}>
+            <div className="prose">
+              <ul className="list-disc ps-5">
+                <li>{tr("記号創発、言語進化、意味の社会的起源", "Symbol emergence, language evolution, and the social origins of meaning")}</li>
+                <li>{tr("ロボティクスとマルチエージェントシステムにおける創発コミュニケーション", "Emergent communication in robotics and multi-agent systems")}</li>
+                <li>{tr("大規模言語モデルと集合的世界モデル", "Large language models and collective world models")}</li>
+                <li>{tr("社会的学習、集団意思決定、共有された感情のダイナミクス", "Social learning, collective decision-making, and the dynamics of shared emotions")}</li>
+                <li>{tr("社会的相互作用における予測符号化、能動的推論、自由エネルギー原理", "Predictive coding, active inference, and the free energy principle in social interaction")}</li>
+                <li>{tr("生物システムにおける集合的予測計算（Bio-CPC）", "Collective predictive computation in biological systems (Bio-CPC)")}</li>
+                <li>{tr("集合的エージェンシーと表象に関する哲学的・記号論的観点", "Philosophical and semiotic perspectives on collective agency and representation")}</li>
+              </ul>
+            </div>
+          </Disclosure>
+          <Disclosure id="call-submit" title={tr('応募方法', 'How to submit')}>
+            <div className="prose space-y-4">
+              <p>{tr("著者の氏名と所属、英語のタイトル、約250語の英語の要旨を記入してください。要旨では、研究が本会議のテーマとどう関係するかを簡潔に説明してください。", "Please include the authors’ names and affiliations, a title in English, and an English abstract of approximately 250 words. In your abstract, briefly explain how your work relates to the conference themes.")}</p>
+              <p>{tr("プレプリントや拡張要旨へのリンク（arXiv、Googleドキュメントなど）を任意で添えることができます。プログラム委員と参加者がアクセス申請なしで閲覧できる状態にしてください。", "You may also provide a link to a preprint or extended abstract (e.g., on arXiv or in Google Docs). Please ensure the Program Committee and attendees can view it without requesting access.")}</p>
+              <p className="text-sm text-muted">{tr("注：CPC Conf 2027での要旨や発表は既発表とはみなしません。各投稿先の規定の範囲で、他の会議・論文誌への同時投稿も可能です。", "Note: We do not regard abstracts or presentations at CPC Conf 2027 as prior publication, and we allow simultaneous submission to other venues subject to their policies.")}</p>
+            </div>
+          </Disclosure>
+          <Disclosure id="call-presentations" title={tr('発表と参加', 'Presentations and participation')}>
+            <div className="prose space-y-4">
+              <p>{tr("本会議はどなたでも参加でき、対面で開催します。プログラムには招待講演とパネルディスカッションが含まれます。", "The conference is open to all and will take place in person. The program will include invited talks and panel discussions.")}</p>
+              <p>{tr("公募発表はポスター発表を基本とします。プログラム委員が一部の投稿を、口頭発表（質疑を含む）に選出することがあります。", "Posters are the standard format for contributed presentations. The Program Committee may select some submissions for talks including Q&A.")}</p>
+              <p>{tr("口頭発表は英語（推奨）または日本語で行えます。スライドは英語でお願いします。ポスター（A0縦）は原則英語でお願いします。", "Talks may be in English (preferred) or Japanese, with slides in English. Posters (A0, portrait) should generally be in English.")}</p>
+              <p className="text-sm text-muted">{tr("注：謝金、旅費・宿泊費の支給はありません。", "Note: The conference provides no honoraria or funding for travel or accommodation.")}</p>
+            </div>
+          </Disclosure>
+          <Disclosure id="copyright" title={tr('著作権', 'Copyright')}>
+            <div className="prose">
+              <p>{tr("投稿された要旨および発表資料の著作権は、著者に帰属します。著者は投稿により、採択された発表の題目、著者名、所属、要旨および任意で提供されたリンクを、CPC Conf 2027の主催者がウェブサイトとプログラムに掲載することを、無償かつ非独占的に許諾するものとします。不採択の投稿は公開しません。投稿に第三者の著作物が含まれる場合は、著者が必要な許諾を得てください。", "Authors retain copyright in their abstracts and presentation materials. By submitting, authors grant the organizers of CPC Conf 2027 a non-exclusive, royalty-free license to publish the title, author names, affiliations, abstract, and any link provided for accepted contributions on the conference website and in the program. Submissions that are not accepted will not be published. Authors are responsible for obtaining permission for any third-party material.")}</p>
+            </div>
+          </Disclosure>
+        </div>
+        <div className="prose">
           <dl className="facts">
             <div><dt>{tr("採択通知", "Notification of acceptance")}</dt><dd>{tr("2027年3月1日（予定）", "March 1, 2027 (estimated)")}</dd></div>
             <div><dt>{tr("問い合わせ", "Contact")}</dt><dd>{tr("鈴木大地、堀井隆斗（プログラム委員）", "Daichi Suzuki, Takato Horii (Program Committee)")}</dd></div>
@@ -321,6 +337,7 @@ function App() {
         <div className="prose mb-5">
           <p>{tr('参加無料・要登録（定員あり）。発表の有無にかかわらず参加登録できます。参加登録の締切は2027年3月19日です。', 'Admission is free and registration is required (limited capacity). You can register whether or not you present. The registration deadline is March 19, 2027.')}</p>
           <p><a href="https://forms.gle/PSkMoMRwj1H39ZVb6" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-ink px-4 font-semibold text-white no-underline hover:bg-[#eb3918]">{tr('参加登録フォーム', 'Registration form')} <span aria-hidden="true">↗</span></a></p>
+          <p className="text-sm text-muted">{tr('当日は、講演の録画や写真撮影を行い、後日ウェブサイトやYouTube等で公開する場合があります。写りたくない方には配慮しますので、当日スタッフに遠慮なくお知らせください。', 'Talks may be recorded and photographs may be taken, and some of these may later be published online (e.g., on our website or YouTube). If you prefer not to appear, please feel free to let our staff know on the day, and we will accommodate your request.')}</p>
           <p className="font-semibold">{pick(venue)}</p>
         </div>
         <div className="prose">
@@ -385,8 +402,8 @@ function App() {
             <Disclosure id="privacy" title={tr('プライバシーポリシー', 'Privacy Policy')}>
               <div className="prose space-y-3 text-[15px]">
                 <p>{tr("CPC Conf 2027 実行委員会（以下「主催者」）は、発表応募と参加登録で提供いただいた個人情報を、次のとおり取り扱います。", "The CPC Conf 2027 Organizing Committee handles personal information provided through the submission and registration forms as follows.")}</p>
-                <p><strong>{tr("1. 取得する情報：", "1. Information we collect:")}</strong> {tr("氏名、所属、メールアドレス、発表の題目・要旨、その他フォームに入力された情報", "name, affiliation, email address, presentation title and abstract, and any other information entered in the forms.")}</p>
-                <p><strong>{tr("2. 利用目的：", "2. Purposes:")}</strong> {tr("発表の審査と結果の通知、プログラムの作成と公開、参加の受付と当日の運営、会議に関する連絡、個人を特定しない形での参加者数等の集計", "reviewing submissions and notifying authors; preparing and publishing the program; managing registration and running the event; contacting you about the conference; and compiling statistics that do not identify individuals.")}</p>
+                <p><strong>{tr("1. 取得する情報：", "1. Information we collect:")}</strong> {tr("氏名、所属、メールアドレス、発表の題目・要旨、その他フォームに入力された情報、当日撮影する場合がある写真・映像", "name, affiliation, email address, presentation title and abstract, any other information entered in the forms, and photographs and video that may be taken at the event.")}</p>
+                <p><strong>{tr("2. 利用目的：", "2. Purposes:")}</strong> {tr("発表の審査と結果の通知、プログラムの作成と公開、参加の受付と当日の運営、会議に関する連絡、会議の記録と広報、個人を特定しない形での参加者数等の集計", "reviewing submissions and notifying authors; preparing and publishing the program; managing registration and running the event; contacting you about the conference; recording and publicizing the conference; and compiling statistics that do not identify individuals.")}</p>
                 <p><strong>{tr("3. 公開する情報：", "3. Information we publish:")}</strong> {tr("採択された発表の題目、著者名、所属、要旨および任意で提供されたリンクは、ウェブサイトとプログラムに掲載します。メールアドレスは公開しません。", "for accepted contributions, the title, author names, affiliations, abstract, and any link provided will appear on the website and in the program. Email addresses will not be published.")}</p>
                 <p><strong>{tr("4. 共有と提供：", "4. Sharing:")}</strong> {tr("取得した情報は、運営に必要な範囲で、実行委員とプログラム委員（主催者以外の機関に所属する者を含む）が共有します。法令に基づく場合を除き、本人の同意なくそれ以外の第三者に提供しません。", "information is shared, as needed to run the conference, among the organizing and program committee members, including members at other institutions. We will not provide it to other third parties without your consent, except as required by law.")}</p>
                 <p><strong>{tr("5. 外部サービス：", "5. External services:")}</strong> {tr("受付にはGoogle LLC（米国）のGoogleフォームを利用します。データは日本国外のサーバに保存されることがあります。", "we use Google Forms, provided by Google LLC (USA). Data may be stored on servers outside Japan.")}</p>
