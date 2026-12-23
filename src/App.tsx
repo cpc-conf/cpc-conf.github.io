@@ -6,7 +6,7 @@ import './index.css'
 
 const invitedSpeakers: { name: Pair; photo?: string; affiliation?: Pair; title?: Pair; position?: string }[] = [
   { name: ['谷口忠大', 'Tadahiro Taniguchi'], affiliation: ['京都大学 大学院情報学研究科', 'Graduate School of Informatics, Kyoto University'], photo: 'https://upload.wikimedia.org/wikipedia/commons/4/4b/%E8%B0%B7%E5%8F%A3%E5%BF%A0%E5%A4%A7_Taniguchi_Tadahiro.jpg' },
-  { name: ['鈴木大地', 'Daichi G. Suzuki'], affiliation: ['筑波大学 生命環境系', 'Faculty of Life and Environmental Sciences, University of Tsukuba'] },
+  { name: ['鈴木大地', 'Daichi G. Suzuki'], affiliation: ['筑波大学 生命環境系', 'Faculty of Life and Environmental Sciences, University of Tsukuba'], photo: 'https://s3-ap-northeast-1.amazonaws.com/pigeon-web/labby/froala/Y2xpZW50-218-6603d5d60d4f7.jpg', position: 'center 20%' },
   { name: ['堀井隆斗', 'Takato Horii'], affiliation: ['大阪大学 大学院基礎工学研究科', 'Graduate School of Engineering Science, The University of Osaka'], photo: 'https://www.takatohorii.jp/media/authors/me_hu_f31ad100b82dd6a8.jpg' },
   { name: ['橋本幸士', 'Koji Hashimoto'], affiliation: ['京都大学 大学院理学研究科', 'Graduate School of Science, Kyoto University'], title: ['Atoms as Agents', 'Atoms as Agents'] },
   { name: ['林祐輔', 'Yusuke Hayashi'], affiliation: ['AIアライメントネットワーク', 'AI Alignment Network'] },
@@ -320,7 +320,7 @@ function App() {
       <Band id="attend" title={tr('参加登録・会場', 'Registration & venue')}>
         <div className="prose mb-5">
           <p>{tr('参加無料・要登録（定員あり）。発表の有無にかかわらず参加登録できます。参加登録の締切は2027年3月19日です。', 'Admission is free and registration is required (limited capacity). You can register whether or not you present. The registration deadline is March 19, 2027.')}</p>
-          <p><span aria-disabled="true" className="inline-flex min-h-11 items-center rounded-sm bg-[#dfe3e6] px-4 font-semibold text-muted">{tr('参加登録フォーム（準備中）', 'Registration form (coming soon)')}</span></p>
+          <p><a href="https://forms.gle/PSkMoMRwj1H39ZVb6" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-ink px-4 font-semibold text-white no-underline hover:bg-[#eb3918]">{tr('参加登録フォーム', 'Registration form')} <span aria-hidden="true">↗</span></a></p>
           <p className="font-semibold">{pick(venue)}</p>
         </div>
         <div className="prose">
