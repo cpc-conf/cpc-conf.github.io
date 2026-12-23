@@ -5,21 +5,21 @@ import logo from './assets/logo.png'
 import './index.css'
 
 const invitedSpeakers: { name: Pair; photo?: string; affiliation?: Pair; title?: Pair; position?: string }[] = [
-  { name: ['堀井隆斗', 'Takato Horii'], affiliation: ['大阪大学 大学院基礎工学研究科', 'Graduate School of Engineering Science, The University of Osaka'], photo: 'https://www.takatohorii.jp/media/authors/me_hu_f31ad100b82dd6a8.jpg' },
   { name: ['谷口忠大', 'Tadahiro Taniguchi'], affiliation: ['京都大学 大学院情報学研究科', 'Graduate School of Informatics, Kyoto University'], photo: 'https://upload.wikimedia.org/wikipedia/commons/4/4b/%E8%B0%B7%E5%8F%A3%E5%BF%A0%E5%A4%A7_Taniguchi_Tadahiro.jpg' },
+  { name: ['鈴木大地', 'Daichi G. Suzuki'], affiliation: ['筑波大学 生命環境系', 'Faculty of Life and Environmental Sciences, University of Tsukuba'] },
+  { name: ['堀井隆斗', 'Takato Horii'], affiliation: ['大阪大学 大学院基礎工学研究科', 'Graduate School of Engineering Science, The University of Osaka'], photo: 'https://www.takatohorii.jp/media/authors/me_hu_f31ad100b82dd6a8.jpg' },
+  { name: ['橋本幸士', 'Koji Hashimoto'], affiliation: ['京都大学 大学院理学研究科', 'Graduate School of Science, Kyoto University'], title: ['Atoms as Agents', 'Atoms as Agents'] },
+  { name: ['林祐輔', 'Yusuke Hayashi'], affiliation: ['AIアライメントネットワーク', 'AI Alignment Network'] },
+  { name: ['島﨑秀昭', 'Hideaki Shimazaki'], affiliation: ['京都大学 大学院情報学研究科', 'Graduate School of Informatics, Kyoto University'] },
+  { name: ['山中司', 'Tsukasa Yamanaka'], affiliation: ['立命館大学 生命科学部', 'College of Life Sciences, Ritsumeikan University'] },
   { name: ['谷島貫太', 'Kanta Tanishima'], affiliation: ['二松学舎大学 文学部', 'Faculty of Literature, Nishogakusha University'] },
   { name: ['平井靖史', 'Yasushi Hirai'], affiliation: ['慶應義塾大学 文学部', 'Faculty of Letters, Keio University'] },
-  { name: ['宮下太陽', 'Taiyo Miyashita'], affiliation: ['日本総合研究所', 'The Japan Research Institute'] },
-  { name: ['林祐輔', 'Yusuke Hayashi'], affiliation: ['AIアライメントネットワーク', 'AI Alignment Network'] },
-  { name: ['橋本幸士', 'Koji Hashimoto'], affiliation: ['京都大学 大学院理学研究科', 'Graduate School of Science, Kyoto University'], title: ['Atoms as Agents', 'Atoms as Agents'] },
-  { name: ['山中司', 'Tsukasa Yamanaka'], affiliation: ['立命館大学 生命科学部', 'College of Life Sciences, Ritsumeikan University'] },
-  { name: ['石川竜一郎', 'Ryuichiro Ishikawa'], affiliation: ['早稲田大学 国際学術院', 'Faculty of International Research and Education, Waseda University'] },
-  { name: ['島﨑秀昭', 'Hideaki Shimazaki'], affiliation: ['京都大学 大学院情報学研究科', 'Graduate School of Informatics, Kyoto University'] },
-  { name: ['中村友昭', 'Tomoaki Nakamura'], affiliation: ['電気通信大学 大学院情報理工学研究科', 'Graduate School of Informatics and Engineering, The University of Electro-Communications'] },
-  { name: ['田中友香理', 'Yukari Tanaka'], affiliation: ['京都大学 大学院教育学研究科', 'Graduate School of Education, Kyoto University'] },
-  { name: ['鈴木大地', 'Daichi G. Suzuki'], affiliation: ['筑波大学', 'University of Tsukuba'] },
   { name: ['土畑重人', 'Shigeto Dobata'], affiliation: ['東京大学 大学院総合文化研究科', 'Graduate School of Arts and Sciences, The University of Tokyo'] },
   { name: ['金孝竜', 'Koryu Kin'], affiliation: ['順天堂大学 医学部', 'Faculty of Medicine, Juntendo University'] },
+  { name: ['田中友香理', 'Yukari Tanaka'], affiliation: ['京都大学 大学院教育学研究科', 'Graduate School of Education, Kyoto University'] },
+  { name: ['中村友昭', 'Tomoaki Nakamura'], affiliation: ['電気通信大学 大学院情報理工学研究科', 'Graduate School of Informatics and Engineering, The University of Electro-Communications'] },
+  { name: ['宮下太陽', 'Taiyo Miyashita'], affiliation: ['日本総合研究所', 'The Japan Research Institute'] },
+  { name: ['石川竜一郎', 'Ryuichiro Ishikawa'], affiliation: ['早稲田大学 国際学術院', 'Faculty of International Research and Education, Waseda University'] },
 ]
 
 // Related talks on YouTube (Japanese unless noted).
@@ -311,7 +311,7 @@ function App() {
           <p className="text-sm text-muted">{tr("注：謝金、旅費・宿泊費の支給はありません。", "Note: The conference provides no honoraria or funding for travel or accommodation.")}</p>
           <dl className="facts">
             <div><dt>{tr("採択通知", "Notification of acceptance")}</dt><dd>{tr("2027年3月1日（予定）", "March 1, 2027 (estimated)")}</dd></div>
-            <div><dt>{tr("問い合わせ", "Contact")}</dt><dd>{tr("堀井隆斗、鈴木大地（プログラム委員）", "Takato Horii, Daichi Suzuki (Program Committee)")}</dd></div>
+            <div><dt>{tr("問い合わせ", "Contact")}</dt><dd>{tr("鈴木大地、堀井隆斗（プログラム委員）", "Daichi Suzuki, Takato Horii (Program Committee)")}</dd></div>
           </dl>
         </div>
       </Band>
@@ -346,7 +346,7 @@ function App() {
         <dl className="facts mt-3 mb-8">
           <div><dt>{tr('主催', 'Host')}</dt><dd>{tr('京都大学 大学院情報学研究科 谷口研究室', 'Taniguchi Laboratory, Graduate School of Informatics, Kyoto University')}</dd></div>
           <div><dt>{tr('実行委員長', 'General chair')}</dt><dd>{tr('谷口忠大', 'Tadahiro Taniguchi')}</dd></div>
-          <div><dt>{tr('プログラム委員', 'Program committee')}</dt><dd>{tr('堀井隆斗・鈴木大地', 'Takato Horii and Daichi Suzuki')}</dd></div>
+          <div><dt>{tr('プログラム委員', 'Program committee')}</dt><dd>{tr('鈴木大地・堀井隆斗', 'Daichi Suzuki and Takato Horii')}</dd></div>
         </dl>
         <Disclosure id="archive" title={tr('アーカイブ・関連イベント', 'Archive & related events')}>
         <ul className="divide-y divide-line">
