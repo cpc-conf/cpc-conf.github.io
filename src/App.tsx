@@ -13,7 +13,7 @@ const invitedSpeakers: { name: Pair; photo?: string; affiliation?: Pair; title?:
   { name: ['島崎秀昭', 'Hideaki Shimazaki'], affiliation: ['京都大学 大学院情報学研究科', 'Graduate School of Informatics, Kyoto University'], photo: '/speakers/shimazaki.jpg' },
   { name: ['山中司', 'Tsukasa Yamanaka'], affiliation: ['立命館大学 生命科学部', 'College of Life Sciences, Ritsumeikan University'] },
   { name: ['谷島貫太', 'Kanta Tanishima'], affiliation: ['二松学舎大学 文学部', 'Faculty of Literature, Nishogakusha University'], photo: '/speakers/tanishima.jpg' },
-  { name: ['平井靖史', 'Yasushi Hirai'], affiliation: ['慶應義塾大学 文学部', 'Faculty of Letters, Keio University'] },
+  { name: ['平井靖史', 'Yasushi Hirai'], affiliation: ['慶應義塾大学 文学部', 'Faculty of Letters, Keio University'], photo: '/speakers/hirai.jpg' },
   { name: ['土畑重人', 'Shigeto Dobata'], affiliation: ['東京大学 大学院総合文化研究科', 'Graduate School of Arts and Sciences, The University of Tokyo'] },
   { name: ['金孝竜', 'Koryu Kin'], affiliation: ['順天堂大学 医学部', 'Faculty of Medicine, Juntendo University'], photo: '/speakers/kin.jpg' },
   { name: ['田中友香理', 'Yukari Tanaka'], affiliation: ['京都大学 大学院教育学研究科', 'Graduate School of Education, Kyoto University'] },
