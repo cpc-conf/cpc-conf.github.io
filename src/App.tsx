@@ -34,6 +34,8 @@ const relatedVideos: { title: Pair; note: Pair; url: string }[] = [
 
 // The contact address is decoded only when a visitor asks for it, so it never appears as plain text in the source.
 const contactCodes = [116, 118, 106, 53, 115, 112, 104, 116, 110, 71, 111, 106, 104, 108, 121, 123, 124, 118, 53, 110, 121, 108, 116, 108, 53, 115, 118, 105, 116, 128, 122]
+// 問い合わせフォームのURL。決まるまで空のまま（空なら従来の表示）。
+const inquiryFormUrl = 'https://forms.gle/2sDeYbpaZcxXHRex5'
 const contactAddress = () => String.fromCharCode(...contactCodes.map((c) => c - 7).reverse())
 
 const subtitle = ['集合的予測符号化と記号創発システム', 'Conference on Collective Predictive Coding and Symbol Emergence Systems'] as const
@@ -291,7 +293,9 @@ function App() {
       <div className="bg-[#f6f7f8]">
       <Band id="call" title={tr('発表募集', 'Call for contributions')}>
         <div className="prose mb-6 space-y-4">
-          <p>{tr("CPCを発展させる、検証する、あるいは批判的に問い直す、実証的・理論的・計算論的・哲学的な研究を募集します。これらの問いに別の観点から取り組む研究も歓迎します。", "We invite empirical, theoretical, computational, and philosophical contributions that develop, test, or challenge CPC. We also welcome work on these questions from other perspectives.")}</p>
+          <p>{tr("異なる経験をもつ個体は、相互作用を通じてどのように意味や知識、表象を共有していくのでしょうか。そして、共有された表象は、個々の認知や行動をどのように形づくるのでしょうか。", "How do individuals with different experiences develop shared meanings, knowledge, and representations through interaction? How do these shared representations, in turn, shape individual cognition and behavior?")}</p>
+          <p>{tr("集合的予測符号化（CPC）仮説は、これらの問いに取り組むための理論的枠組みです。CPCを発展させる、検証する、あるいは批判的に問い直す、実証的・理論的・計算論的・哲学的な研究を募集します。CPCの枠組みを明示的に採用していなくても、関連する現象に別の理論的観点から取り組む研究も同様に歓迎します。", "The Collective Predictive Coding (CPC) hypothesis offers a theoretical framework for addressing these questions. We invite empirical, theoretical, computational, and philosophical contributions that develop, test, or challenge CPC. We equally welcome contributions that address related phenomena from alternative theoretical perspectives, even if they do not explicitly adopt the CPC framework.")}</p>
+          <p>{tr("とくに、未解決の問いや限界、CPC仮説のさらなる発展を促しうる実証的知見を示す研究を歓迎します。", "We particularly encourage contributions that identify open questions, limitations, or empirical findings that may inspire further development of the CPC hypothesis.")}</p>
           <p>{tr("2027年2月14日 23:59（日本時間）までに、応募フォームからご提出ください。", "Submit your proposal via the submission form by February 14, 2027, 23:59 JST.")}</p>
           <p><a href="https://forms.gle/w11qMvmDFAxDxA5T9" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-ink px-4 font-semibold text-white hover:underline">{tr("応募フォーム", "Submission form")} <span aria-hidden="true">↗</span></a></p>
         </div>
@@ -306,6 +310,9 @@ function App() {
                 <li>{tr("社会的相互作用における予測符号化、能動的推論、自由エネルギー原理", "Predictive coding, active inference, and the free energy principle in social interaction")}</li>
                 <li>{tr("生物システムにおける集合的予測計算（Bio-CPC）", "Collective predictive computation in biological systems (Bio-CPC)")}</li>
                 <li>{tr("集合的エージェンシーと表象に関する哲学的・記号論的観点", "Philosophical and semiotic perspectives on collective agency and representation")}</li>
+                <li>{tr("人間・動物・人工システムにおける集合知、協調、自己組織化", "Collective intelligence, coordination, and self-organization in human, animal, and artificial systems")}</li>
+                <li>{tr("社会的認知の発達的・身体的・情動的側面", "Developmental, embodied, and affective aspects of social cognition")}</li>
+                <li>{tr("科学と社会における知識形成、文化進化、集合的推論", "Knowledge formation, cultural evolution, and collective inference in science and society")}</li>
               </ul>
             </div>
           </Disclosure>
@@ -313,7 +320,8 @@ function App() {
             <div className="prose space-y-4">
               <p>{tr("著者の氏名と所属、英語のタイトル、約250語の英語の要旨を記入してください。要旨では、研究が本会議のテーマとどう関係するかを簡潔に説明してください。", "Please include the authors’ names and affiliations, a title in English, and an English abstract of approximately 250 words. In your abstract, briefly explain how your work relates to the conference themes.")}</p>
               <p>{tr("プレプリントや拡張要旨へのリンク（arXiv、Googleドキュメントなど）を任意で添えることができます。プログラム委員と参加者がアクセス申請なしで閲覧できる状態にしてください。", "You may also provide a link to a preprint or extended abstract (e.g., on arXiv or in Google Docs). Please ensure the Program Committee and attendees can view it without requesting access.")}</p>
-              <p className="text-sm text-muted">{tr("注：CPC Conf 2027での要旨や発表は既発表とはみなしません。各投稿先の規定の範囲で、他の会議・論文誌への同時投稿も可能です。", "Note: We do not regard abstracts or presentations at CPC Conf 2027 as prior publication, and we allow simultaneous submission to other venues subject to their policies.")}</p>
+              <p>{tr("本会議のテーマの議論に貢献する、独自の研究、既発表の研究、研究途上の成果、理論的な提案、ポジションペーパーを歓迎します。", "We welcome original research, previously published work, work in progress, theoretical proposals, and position papers that contribute to the discussion of the conference themes.")}</p>
+              <p className="text-sm text-muted">{tr("注：CPC Conf 2027での要旨や発表は既発表とはみなしません。各投稿先の規定の範囲で、他の会議・論文誌への同時投稿も可能です。要旨の投稿とWebサイトでの公開が、その研究を投稿済みまたは投稿予定の他の会議・論文誌の規定に沿っていることを、著者ご自身でご確認ください。", "Note: We do not regard abstracts or presentations at CPC Conf 2027 as prior publication, and we allow simultaneous submission to other venues subject to their policies. Authors should ensure that the submission and public posting of their abstracts comply with the policies of any other venues to which the work has been or will be submitted.")}</p>
             </div>
           </Disclosure>
           <Disclosure id="call-presentations" title={tr('発表と参加', 'Presentations and participation')}>
@@ -321,19 +329,22 @@ function App() {
               <p>{tr("本会議はどなたでも参加でき、対面で開催します。プログラムには招待講演とパネルディスカッションが含まれます。", "The conference is open to all and will take place in person. The program will include invited talks and panel discussions.")}</p>
               <p>{tr("公募発表はポスター発表を基本とします。プログラム委員が一部の投稿を、口頭発表（質疑を含む）に選出することがあります。", "Posters are the standard format for contributed presentations. The Program Committee may select some submissions for talks including Q&A.")}</p>
               <p>{tr("口頭発表は英語（推奨）または日本語で行えます。スライドは英語でお願いします。ポスター（A0縦）は原則英語でお願いします。", "Talks may be in English (preferred) or Japanese, with slides in English. Posters (A0, portrait) should generally be in English.")}</p>
+              <p>{tr("ポスター発表者は両日ご参加いただき、3月26日に短いライトニングトークを行い、26日と27日の両日にポスター発表を行っていただく予定です。口頭発表に選ばれた方は、ポスター発表は必須ではありません。投稿時に、ポスター発表のみを希望することもできます。詳しくは", "Poster presenters are expected to attend both days, give a brief lightning talk on March 26, and present their posters on March 26 and 27. Selected oral presenters are not required to present a poster. Authors may indicate a preference for poster-only presentation. Please refer to the ")}<a href="#program" className="underline decoration-line underline-offset-4 hover:decoration-current">{tr("仮プログラム", "tentative program")}</a>{tr("をご覧ください。", " for details.")}</p>
               <p className="text-sm text-muted">{tr("注：謝金、旅費・宿泊費の支給はありません。", "Note: The conference provides no honoraria or funding for travel or accommodation.")}</p>
             </div>
           </Disclosure>
           <Disclosure id="copyright" title={tr('著作権', 'Copyright')}>
             <div className="prose">
-              <p>{tr("投稿された要旨および発表資料の著作権は、著者に帰属します。著者は投稿により、採択された発表の題目、著者名、所属、要旨および任意で提供されたリンクを、CPC Conf 2027の主催者がウェブサイトとプログラムに掲載することを、無償かつ非独占的に許諾するものとします。不採択の投稿は公開しません。投稿に第三者の著作物が含まれる場合は、著者が必要な許諾を得てください。", "Authors retain copyright in their abstracts and presentation materials. By submitting, authors grant the organizers of CPC Conf 2027 a non-exclusive, royalty-free license to publish the title, author names, affiliations, abstract, and any link provided for accepted contributions on the conference website and in the program. Submissions that are not accepted will not be published. Authors are responsible for obtaining permission for any third-party material.")}</p>
+              <p>{tr("投稿された要旨および発表資料の著作権は、著者またはその他の正当な権利者に帰属し、主催者への著作権の移転は生じません。著者は投稿により、採択された発表の題目、著者名、所属、要旨および任意で提供されたリンクを、CPC Conf 2027の主催者が公式Webサイトおよびプログラムに掲載することを、無償かつ非独占的に許諾するものとします。発表スライド、ポスターおよびリンク先の資料そのものは、別途許諾を得た場合を除き、主催者による転載・再配布の対象には含まれません。不採択の投稿は公開しません。第三者の著作物を使用する場合は、著者の責任において必要な許諾を得てください。", "Copyright in submitted abstracts and presentation materials remains with the authors or other rightful copyright holders. By submitting, authors grant the organizers of CPC Conf 2027 a royalty-free, non-exclusive license to publish the titles, author names, affiliations, abstracts, and optionally provided links of accepted presentations on the official conference website and in the program. Presentation slides, posters, and the materials themselves at linked destinations will not be reproduced or redistributed by the organizers without separate permission. Unaccepted submissions will not be published. Authors are responsible for obtaining any necessary permissions for third-party materials.")}</p>
             </div>
           </Disclosure>
         </div>
         <div className="prose">
           <dl className="facts">
             <div><dt>{tr("採択通知", "Notification of acceptance")}</dt><dd>{tr("2027年3月1日（予定）", "March 1, 2027 (estimated)")}</dd></div>
-            <div><dt>{tr("問い合わせ", "Contact")}</dt><dd>{tr("鈴木大地、堀井隆斗（プログラム委員）", "Daichi Suzuki, Takato Horii (Program Committee)")}<span className="ms-2 text-sm font-normal text-muted">{tr("連絡は", "Contact via ")}<a href="#contact" className="underline decoration-line underline-offset-4 hover:decoration-current">{tr("お問い合わせ欄", "the Contact section")}</a>{tr("から", "")}</span></dd></div>
+            <div><dt>{tr("問い合わせ", "Contact")}</dt><dd>{inquiryFormUrl
+              ? <>{tr("プログラム委員（鈴木大地、堀井隆斗）へのお問い合わせは、", "For inquiries, please contact the Program Committee (Daichi Suzuki, Takato Horii) through the ")}<a href={inquiryFormUrl} target="_blank" rel="noreferrer" className="underline decoration-line underline-offset-4 hover:decoration-current">{tr("問い合わせフォーム", "inquiry form")}</a>{tr("からお願いします。", ".")}</>
+              : <>{tr("鈴木大地、堀井隆斗（プログラム委員）", "Daichi Suzuki, Takato Horii (Program Committee)")}<span className="ms-2 text-sm font-normal text-muted">{tr("連絡は", "Contact via ")}<a href="#contact" className="underline decoration-line underline-offset-4 hover:decoration-current">{tr("お問い合わせ欄", "the Contact section")}</a>{tr("から", "")}</span></>}</dd></div>
           </dl>
         </div>
       </Band>
@@ -419,6 +430,7 @@ function App() {
             </Disclosure>
             <Disclosure id="contact" title={tr('お問い合わせ', 'Contact')}>
               <div className="prose text-[15px]">
+                {inquiryFormUrl && <p>{tr('発表募集に関するお問い合わせは、', 'For inquiries about the call for contributions, please use the ')}<a className="font-semibold underline decoration-line underline-offset-4 hover:decoration-current" href={inquiryFormUrl} target="_blank" rel="noreferrer">{tr('問い合わせフォーム', 'inquiry form')}</a>{tr('からお願いします。', '.')}</p>}
                 <p>{tr('CPC Conf 2027へのお問い合わせは、メールでお願いします。', 'Please send inquiries about CPC Conf 2027 by email.')}</p>
                 {contact
                   ? <p><a className="font-semibold underline decoration-line underline-offset-4 hover:decoration-current" href={`mailto:${contact}`}>{contact}</a></p>
