@@ -32,11 +32,8 @@ const relatedVideos: { title: Pair; note: Pair; url: string }[] = [
   { title: ['#1 なぜAIに感情が必要なのか', '#1 Why does AI need emotions?'], note: ['記号創発クロストーク · ゲスト：堀井隆斗', 'Symbol Emergence Crosstalk · guest: Takato Horii · in Japanese'], url: 'https://www.youtube.com/watch?v=tA4zZP2fA-o' },
 ]
 
-// The contact address is decoded only when a visitor asks for it, so it never appears as plain text in the source.
-const contactCodes = [116, 118, 106, 53, 115, 112, 104, 116, 110, 71, 111, 106, 104, 108, 121, 123, 124, 118, 53, 110, 121, 108, 116, 108, 53, 115, 118, 105, 116, 128, 122]
 // 問い合わせフォームのURL。決まるまで空のまま（空なら従来の表示）。
 const inquiryFormUrl = 'https://forms.gle/2sDeYbpaZcxXHRex5'
-const contactAddress = () => String.fromCharCode(...contactCodes.map((c) => c - 7).reverse())
 
 const subtitle = ['集合的予測符号化と記号創発システム', 'Conference on Collective Predictive Coding and Symbol Emergence Systems'] as const
 const venue = ['京都大学 吉田キャンパス 総合研究8号館 3階 NSホール', 'NS Hall, 3rd Floor, Research Building No. 8, Kyoto University, Kyoto, Japan'] as const
@@ -109,7 +106,6 @@ function App() {
   const [lang, setLang] = useState(initialLang)
   const [target, setTarget] = useState(location.hash.slice(1))
   const [mobile, setMobile] = useState(false)
-  const [contact, setContact] = useState('')
   const [current, setCurrent] = useState('')
   const header = useRef<HTMLElement>(null)
   const scrollAnchor = useRef<{ element: HTMLElement; top: number } | null>(null)
@@ -269,7 +265,7 @@ function App() {
         </div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {([
-            [['3月26日（金）', 'Day 1 · March 26 (Fri)'], [['オープニング・プレナリー講演', 'Opening and plenary talks'], ['招待講演', 'Invited talks'], ['公募の口頭発表', 'Contributed oral presentations'], ['ポスターのライトニングトーク', 'Poster lightning talks']]],
+            [['3月26日（金）', 'Day 1 · March 26 (Fri)'], [['オープニング・プレナリー講演', 'Opening and plenary talks'], ['招待講演', 'Invited talks'], ['公募の口頭発表', 'Contributed oral presentations'], ['ポスターのライトニングトーク', 'Poster lightning talks'], ['ポスター発表', 'Poster session']]],
             [['3月27日（土）', 'Day 2 · March 27 (Sat)'], [['Bio-CPC スペシャルセッション', 'Bio-CPC special session'], ['招待講演', 'Invited talks'], ['公募の口頭発表', 'Contributed oral presentations'], ['ポスター発表', 'Poster session'], ['クロージング', 'Closing']]],
           ] as const).map(([day, items]) => <div key={day[1]} className="border-t-4 border-[#eb3918] bg-[#f6f7f8] p-5">
             <h3 className="font-semibold">{pick(day)}</h3>
@@ -430,11 +426,7 @@ function App() {
             </Disclosure>
             <Disclosure id="contact" title={tr('お問い合わせ', 'Contact')}>
               <div className="prose text-[15px]">
-                {inquiryFormUrl && <p>{tr('発表募集に関するお問い合わせは、', 'For inquiries about the call for contributions, please use the ')}<a className="font-semibold underline decoration-line underline-offset-4 hover:decoration-current" href={inquiryFormUrl} target="_blank" rel="noreferrer">{tr('問い合わせフォーム', 'inquiry form')}</a>{tr('からお願いします。', '.')}</p>}
-                <p>{tr('CPC Conf 2027へのお問い合わせは、メールでお願いします。', 'Please send inquiries about CPC Conf 2027 by email.')}</p>
-                {contact
-                  ? <p><a className="font-semibold underline decoration-line underline-offset-4 hover:decoration-current" href={`mailto:${contact}`}>{contact}</a></p>
-                  : <p><button type="button" className="inline-flex min-h-11 items-center rounded-sm border border-line bg-white px-4 font-semibold hover:border-ink" onClick={() => setContact(contactAddress())}>{tr('メールアドレスを表示', 'Show email address')}</button></p>}
+                <p>{tr('CPC Conf 2027へのお問い合わせは、', 'For inquiries about CPC Conf 2027, please use the ')}<a className="font-semibold underline decoration-line underline-offset-4 hover:decoration-current" href={inquiryFormUrl} target="_blank" rel="noreferrer">{tr('問い合わせフォーム', 'inquiry form')}</a>{tr('からお願いします。', '.')}</p>
               </div>
             </Disclosure>
           </div>
@@ -443,19 +435,25 @@ function App() {
 
     <footer className="relative overflow-hidden border-t border-line bg-[#f6f7f8]">
       <FooterArt />
-      <div className="wrap relative grid gap-10 pt-14 pb-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="wrap relative grid gap-8 pt-12 pb-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1.6fr)_minmax(0,0.9fr)] md:gap-10">
         <div>
           <a href="#top" className="inline-flex" aria-label={tr('CPC Conf 2027 トップへ', 'CPC Conf 2027, home')}><img src={logo} alt="CPC Conf 2027" width="704" height="240" className="w-44" /></a>
           <p className="mt-4 max-w-[22rem] text-sm leading-relaxed">{pick(subtitle)}</p>
           <p className="mt-4 text-sm font-semibold">{date}</p>
           <p className="text-sm text-muted">{pick(venueShort)}</p>
         </div>
-        <nav aria-label={tr('フッターナビゲーション', 'Footer navigation')}>
-          <p className="mb-3 text-xs font-semibold tracking-wider text-muted">{tr('サイト内', 'On this page')}</p>
-          <ul className="grid gap-1 text-sm">{groups.map(([ja, en, ids]) => <li key={en}><a className="inline-flex min-h-8 items-center hover:text-rust" href={`#${ids[0]}`}>{tr(ja, en)}</a></li>)}<li><a className="inline-flex min-h-8 items-center hover:text-rust" href="#about">{tr('CPCとは', 'About CPC')}</a></li><li><a className="inline-flex min-h-8 items-center hover:text-rust" href="#privacy">{tr('プライバシーポリシー', 'Privacy Policy')}</a></li><li><a className="inline-flex min-h-8 items-center hover:text-rust" href="#copyright">{tr('著作権', 'Copyright')}</a></li><li><a className="inline-flex min-h-8 items-center hover:text-rust" href="#contact">{tr('お問い合わせ', 'Contact')}</a></li></ul>
+        <nav aria-label={tr('フッターナビゲーション', 'Footer navigation')} className="grid grid-cols-2 gap-6">
+          <div>
+            <p className="mb-2 text-xs font-semibold tracking-wider text-muted">{tr('サイト内', 'On this page')}</p>
+            <ul className="grid gap-0.5 text-sm">{groups.map(([ja, en, ids]) => <li key={en}><a className="inline-flex min-h-7 items-center hover:text-rust" href={`#${ids[0]}`}>{tr(ja, en)}</a></li>)}</ul>
+          </div>
+          <div>
+            <p className="mb-2 text-xs font-semibold tracking-wider text-muted">{tr('ご案内', 'Information')}</p>
+            <ul className="grid gap-0.5 text-sm">{([['about', 'CPCとは', 'About CPC'], ['privacy', 'プライバシーポリシー', 'Privacy Policy'], ['copyright', '著作権', 'Copyright'], ['contact', 'お問い合わせ', 'Contact']] as const).map(([id, ja, en]) => <li key={id}><a className="inline-flex min-h-7 items-center hover:text-rust" href={`#${id}`}>{tr(ja, en)}</a></li>)}</ul>
+          </div>
         </nav>
         <div>
-          <p className="mb-3 text-xs font-semibold tracking-wider text-muted">{tr('最新情報', 'Updates')}</p>
+          <p className="mb-2 text-xs font-semibold tracking-wider text-muted">{tr('最新情報', 'Updates')}</p>
           <a className="group inline-flex items-center gap-3 text-sm" href="https://twitter.com/sym_eme_outrea" rel="me">
             <span className="grid size-11 place-items-center rounded-full bg-ink text-white transition-colors group-hover:bg-[#1d9bf0]">
               <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor"><path d="M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723 10.016 10.016 0 0 1-3.127 1.184 4.92 4.92 0 0 0-8.384 4.482A13.98 13.98 0 0 1 1.64 3.162a4.822 4.822 0 0 0-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 0 1-2.228-.616v.06c0 2.385 1.693 4.374 3.946 4.827a4.996 4.996 0 0 1-2.212.085 4.936 4.936 0 0 0 4.604 3.417 9.867 9.867 0 0 1-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0 0 7.557 2.209c9.054 0 14-7.496 14-13.986 0-.21 0-.42-.016-.63A9.935 9.935 0 0 0 24 4.59z" /></svg>
